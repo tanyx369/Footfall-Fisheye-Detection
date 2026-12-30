@@ -1,6 +1,6 @@
 # Staff detection by name tag on overhead fisheye CCTV
 
-This project finds every person in an overhead fisheye CCTV video and works out which of them are **staff**, by spotting the small name tag that staff wear. For every processed frame it reports whether staff are present and where they are, and it saves an annotated video and plots.
+This project detects every person in an overhead fisheye CCTV video and works out which of them are **staff**, by spotting the small name tag that staff wear. For every processed frame it reports whether staff are present and where they are, and it saves an annotated video and plots. **YOLO26m** is used to for human detection, while **YOLO26n** is applied to train the tag detector model. **ByteTrack** is also used in this project to keep track of the detected staff.
 
 It runs as a single Google Colab notebook on a free T4 GPU.
 
@@ -30,7 +30,7 @@ YOLO is trained on people standing upright. On an overhead fisheye camera, only 
 2. It is rotated 8 times (every 45°), and YOLO runs on all 8 rotations in one GPU batch.
 3. From each rotation, only the people in the top sector (where they look upright) are kept. Neighbouring sectors overlap slightly so nobody falls through a gap. People near the centre, where there is no "up", come from the unrotated pass only.
 4. Each kept box is rotated back into the original frame as a **tilted box** (4 corners).
-5. Duplicates are removed with NMS on the tilted boxes. Ordinary NMS on straight boxes misses duplicates here, because a 45° box's straight outline is much bigger than the person.
+5. Duplicates are removed with Non-Maximum Suppression (NMS) on the tilted boxes. Ordinary NMS applied on straight boxes misses duplicates here, because a 45° box's straight outline is much bigger than the person.
 
 ### 2. Tracking
 [ByteTrack](https://github.com/roboflow/trackers) gives each person an ID across frames. It sometimes hands one person's ID to someone else (for example from a seated customer to a passer-by), so each track is cut into pieces when:
@@ -69,6 +69,17 @@ Every frame is resized so its diagonal is 1200 px, and about 12.5 frames per sec
 https://github.com/user-attachments/assets/96791cf3-ba42-4b04-8b9e-1c1b3cbe65bf
 
 ### 2. Frames where staff is detected
+
+One staff member appears in sample.mp4. He's detected from frame **340** to frame **1340**, which is about 13.6 s to 53.6 s in the video.
+
+His tag is first seen at frames **378** to **384**. Two sightings that close together (within 0.4 s) are enough to mark his whole path as staff. That's why frames **340** to **376** are labelled staff too, even though no tag had been seen yet.
+
+After that, the tag is visible in only 62 of his 501 frames. Most of those come as he walks up and down the middle aisle and passes the top or bottom of the image. He's still tracked when the tag is hidden, because the staff label belongs to his path, not to individual frames:
+
+- ByteTrack follows him from frame to frame.
+- The path linking step joins the pieces of his track again whenever the tracker loses him for a moment.
+
+Complete record of the staff detection can be viewed in staff_frames.csv
 
 ---
 
