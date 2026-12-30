@@ -63,6 +63,15 @@ Every frame is resized so its diagonal is 1200 px, and about 12.5 frames per sec
 
 ---
 
+## Output Results
+
+### 1. Final staff detection video
+
+
+### 2. Frames where staff is detected
+
+---
+
 ## Repository contents
 
 | File | What it is |
