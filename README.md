@@ -32,6 +32,8 @@ YOLO is trained on people standing upright. On an overhead fisheye camera, only 
 4. Each kept box is rotated back into the original frame as a **tilted box** (4 corners).
 5. Duplicates are removed with Non-Maximum Suppression (NMS) on the tilted boxes. Ordinary NMS applied on straight boxes misses duplicates here, because a 45° box's straight outline is much bigger than the person.
 
+<img width="1600" height="800" alt="debug_rotations" src="https://github.com/user-attachments/assets/5935cb8c-90cb-4444-9515-cb4374aa70fa" />
+
 ### 2. Tracking
 [ByteTrack](https://github.com/roboflow/trackers) gives each person an ID across frames. It sometimes hands one person's ID to someone else (for example from a seated customer to a passer-by), so each track is cut into pieces when:
 - the person goes missing for more than 0.4 s, or
