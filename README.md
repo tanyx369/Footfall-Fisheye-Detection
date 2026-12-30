@@ -89,7 +89,7 @@ Complete record of the staff detection can be viewed in staff_frames.csv
 
 | File | What it is |
 | --- | --- |
-| `staff_tag_rotation_colab_v4.ipynb` | The whole pipeline, as a Colab notebook. It also writes `fisheye_rotate_yolo.py` when run. |
+| `staff_tag_rotation.ipynb` | The whole pipeline, as a Colab notebook. It also writes `fisheye_rotate_yolo.py` when run. |
 | `real_tags.csv` | Hand-labelled real tags for `sample.mp4` (training only) |
 | `not_tags.csv` | Hand-labelled look-alikes for `sample.mp4` (training only) |
 | `tag.pt` | *(optional)* A trained tag detector, so others can skip training |
@@ -105,7 +105,7 @@ Complete record of the staff detection can be viewed in staff_frames.csv
 The notebook installs everything it needs (`ultralytics`, `supervision`, `trackers`). YOLO weights are downloaded automatically on first use.
 
 ### Option A: train the tag detector and run (full pipeline)
-1. Open `staff_tag_rotation_colab_v4.ipynb` in Colab.
+1. Open `staff_tag_rotation.ipynb` in Colab.
 2. Set the runtime to **T4 GPU**.
 3. In the upload cell, choose your video, plus `real_tags.csv`, `not_tags.csv` and `external_images.zip` if you have them.
 4. In the **Settings** cell, set `TAG_FREE_UNTIL` to a frame number before which nobody in your video wears a tag.
@@ -118,6 +118,9 @@ The notebook installs everything it needs (`ultralytics`, `supervision`, `tracke
 3. If the fisheye circle is not in the middle of the frame, set `CENTRE = (x, y)` in the Settings cell.
 4. Run **Setup**, **Step 1**, **Step 4** and **Step 5**.
 5. **Skip Steps 2 and 3**, otherwise the detector is retrained and `tag.pt` is overwritten.
+
+### Option C: run the full pipeline locally
+You can also run the Jupyter Notebook file locally by fork and pull this repository to your device. Make sure that you set the **VIDEO** variable to your video file path.
 
 ---
 
