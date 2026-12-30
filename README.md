@@ -83,6 +83,8 @@ After that, the tag is visible in only 62 of his 501 frames. Most of those come 
 
 Complete record of the staff detection can be viewed in staff_frames.csv
 
+<img width="1542" height="521" alt="staff_plots" src="https://github.com/user-attachments/assets/e1257486-06e9-401b-be11-8d83469c7bde" />
+
 ---
 
 ## Repository contents
